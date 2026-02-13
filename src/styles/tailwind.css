@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* FlopsyKitchen Color System */
+    --color-primary: 255 181 167; /* #FFB5A7 - Peach */
+    --color-accent: 147 170 90; /* #94aa5a - Chartreuse Green */
+    --color-background: 250 248 243; /* #FAF8F3 - Cream */
+    --color-foreground: 44 24 16; /* #2C1810 - Dark Brown */
+    
+    /* Neutral shades */
+    --color-neutral-50: 252 251 249;
+    --color-neutral-100: 247 244 240;
+    --color-neutral-200: 237 231 225;
+    --color-neutral-300: 214 204 194;
+    --color-neutral-400: 168 153 139;
+    --color-neutral-500: 122 102 85;
+    --color-neutral-600: 88 71 57;
+    --color-neutral-700: 44 24 16;
+    
+    /* Semantic colors */
+    --color-success: 134 168 138;
+    --color-warning: 239 190 125;
+    --color-error: 217 119 109;
+  }
+
+  * {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-jakarta;
+  }
+}
+
+@layer components {
+  /* Text Highlight Effect */
+  .text-highlight {
+    background-color: rgb(var(--color-primary));
+    color: rgb(var(--color-foreground));
+    padding: 0.15em 0.4em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    line-height: 1.5;
+    border-radius: 4px;
+  }
+
+  .text-highlight-sage {
+    background-color: rgb(var(--color-accent));
+    color: white;
+    padding: 0.15em 0.4em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    line-height: 1.5;
+    border-radius: 4px;
+  }
+
+  /* Recipe Card Hover Effect */
+  .recipe-card {
+    @apply transition-all duration-500;
+  }
+
+  .recipe-card:hover {
+    @apply -translate-y-2 shadow-2xl;
+  }
+
+  /* Floating Animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes float-delayed {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float-delayed 8s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+
+  /* Gradient Shift Animation */
+  @keyframes gradientShift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease-in-out infinite;
+  }
+
+  /* Smooth Fade In */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  /* Stagger delays */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+}
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Custom border radius for organic shapes */
+  .rounded-organic {
+    border-radius: 30px;
+  }
+
+  .rounded-organic-lg {
+    border-radius: 40px;
+  }
+
+  .rounded-organic-xl {
+    border-radius: 60px;
+  }
+}
